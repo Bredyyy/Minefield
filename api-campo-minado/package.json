@@ -7,11 +7,18 @@
     "start": "node src/app.js",
     "dev": "nodemon src/app.js"
   },
-  "description": "",
-  "keywords": [],
-  "author": "",
+  "description": "RESTful API for a betting platform based on the Minefield game",
+  "keywords": [
+    "minefield",
+    "api",
+    "betting"
+  ],
+  "author": "Bredley",
   "license": "ISC",
   "type": "commonjs",
+  "engines": {
+    "node": "24.15.0"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
@@ -20,6 +27,7 @@
     "pg": "^8.22.0"
   },
   "devDependencies": {
+    "@ljharb/tsconfig": "^0.3.2",
     "nodemon": "^3.1.14"
   }
 }

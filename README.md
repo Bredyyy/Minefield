@@ -23,7 +23,9 @@ cd api-minefield
 
 # Install dependencies:
 
-npm install
+nvm install 24.15.0
+nvm use 24.15.0
+
 Configuration
 Create a .env file at the root of the project with the following configuration:
 
