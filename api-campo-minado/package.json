@@ -1,5 +1,5 @@
 {
-  "name": "api-minefield",
+  "name": "api-campo-minado",
   "version": "1.0.0",
   "private": true,
   "main": "src/app.js",

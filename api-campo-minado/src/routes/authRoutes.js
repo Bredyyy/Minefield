@@ -4,6 +4,6 @@ const authController = require('../controllers/authController');
 
 router.post('/register', authController.register);
 router.post('/login', authController.login);
-router.patch('/change-password/:id', authController.changePassword);
+router.patch('/reset-password', authController.changePassword);
 
 module.exports = router;

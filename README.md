@@ -52,12 +52,23 @@ Objetivo: Cadastrar um novo usuário.
 curl -X POST http://localhost:3000/auth/register \
 -H "Content-Type: application/json" \
 -d '{
-  "name": "Meu Legal Jaqueta Filho of Silva",
-  "email": "meulegaljaquetafilho@ofsilva.com",
-  "birthDate": "04-06-2020",
-  "password": "Password@123",
-  "confirmPassword": "Password@123"
+  "nome": "João Silva",
+  "email": "joao@email.com",
+  "dataNascimento": "1990-01-01",
+  "senha": "Senha@123",
+  "confirmacaoSenha": "Senha@123"
 }'
+
+Resposta (201):
+{
+  "mensagem": "User registered successfully.",
+  "usuario": {
+    "id": 1,
+    "nome": "João Silva",
+    "email": "joao@email.com",
+    "dataNascimento": "1990-01-01"
+  }
+}
 
 ===================================================
 POST /auth/login
@@ -66,33 +77,63 @@ Objetivo: Autenticar usuário.
 curl -X POST http://localhost:3000/auth/login \
 -H "Content-Type: application/json" \
 -d '{
-  "email": "meulegaljaquetafilho@ofsilva.com",
-  "password": "Password@123"
+  "email": "joao@email.com",
+  "senha": "Senha@123"
 }'
+
+Resposta (200):
+{
+  "nome": "João Silva",
+  "email": "joao@email.com",
+  "dataNascimento": "1990-01-01"
+}
 
 ===================================================
 PATCH /auth/reset-password
 Objetivo: Definir nova senha.
 
-curl -X PATCH http://localhost:3000/auth/change-password/1 \
+curl -X PATCH http://localhost:3000/auth/reset-password \
 -H "Content-Type: application/json" \
 -d '{
-  "currentPassword": "Password@123",
-  "newPassword": "NewPassword@2026",
-  "confirmNewPassword": "NewPassword@2026"
+  "id": 1,
+  "senhaAtual": "Senha@123",
+  "novaSenha": "NovaSenha@123",
+  "confirmacaoNovaSenha": "NovaSenha@123"
 }'
+
+Resposta (200):
+{
+  "mensagem": "Password updated successfully."
+}
 
 ===================================================
 GET /users/{id}
 Objetivo: Retornar dados do usuário autenticado.
 
-curl -X GET http://localhost:3000/users/2
+curl -X GET http://localhost:3000/users/1
+
+Resposta (200):
+{
+  "id": 1,
+  "nome": "João Silva",
+  "email": "joao@email.com",
+  "saldo": 150.00
+}
 
 ===================================================
 GET /users/dashboard
 Objetivo: Retornar estatísticas pessoais.
 
-curl -X GET "http://localhost:3000/users/dashboard?userId=2"
+curl -X GET "http://localhost:3000/users/dashboard?userId=1"
+
+Resposta (200):
+{
+  "totalJogos": 20,
+  "vitorias": 12,
+  "derrotas": 8,
+  "valorGanho": 450.00,
+  "valorPerdido": 220.00
+}
 
 ===================================================
 PUT /users/{id}
@@ -101,9 +142,19 @@ Responsabilidades
 • Não é permitido cadastrar saldo negativo;
 • Limitar o valor a duas casas decimais.
 
-curl -X PUT http://localhost:3000/users/2 \
+curl -X PUT http://localhost:3000/users/1 \
 -H "Content-Type: application/json" \
--d '{"balance": 150.00}'
+-d '{"saldo": 2345.45}'
+
+Resposta (200):
+{
+  "mensagem": "Balance updated successfully.",
+  "user": {
+    "id": 1,
+    "nome": "João Silva",
+    "saldo": 2345.45
+  }
+}
 
 ===================================================
 DELETE /users/{id}
@@ -111,6 +162,11 @@ Objetivo: Excluir um usuário com base no ID informado, removendo também todos 
 jogos vinculados a esse usuário.
 
 curl -X DELETE http://localhost:3000/users/1
+
+Resposta (200):
+{
+  "mensagem": "User and all related games deleted successfully."
+}
 
 ===================================================
 POST /games/start
@@ -123,7 +179,12 @@ Responsabilidades
 
 curl -X POST http://localhost:3000/games/start \
 -H "Content-Type: application/json" \
--d '{"userId": 2, "betAmount": 50.00}'
+-d '{"idUser": 1, "valorAposta": 100}'
+
+Resposta (201):
+{
+  "gameId": 1
+}
 
 ====================================================
 POST /games/{gameId}/reveal
@@ -133,9 +194,24 @@ Responsabilidades
 • Atualizar progresso da partida;
 • Calcular prêmio acumulado.
 
-curl -X POST http://localhost:3000/games/2/reveal \
+curl -X POST http://localhost:3000/games/1/reveal \
 -H "Content-Type: application/json" \
--d '{"row": 0, "column": 0}'
+-d '{"linha": 2, "coluna": 3}'
+
+Possíveis Respostas:
+
+Diamante (200):
+{
+  "resultado": "DIAMANTE",
+  "diamantesEncontrados": 3,
+  "premioAtual": 199.00
+}
+
+Bomba (200):
+{
+  "resultado": "BOMBA",
+  "status": "PERDIDO"
+}
 
 ====================================================
 POST /games/{gameId}/cashout
@@ -147,5 +223,11 @@ Responsabilidades
 • Finalizar partida.
 
 curl -X POST http://localhost:3000/games/1/cashout
+
+Resposta (200):
+{
+  "mensagem": "Cashout successful!",
+  "premioFinal": 333.00
+}
 
 ===================================================
